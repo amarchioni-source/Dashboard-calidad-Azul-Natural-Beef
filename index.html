@@ -433,7 +433,6 @@ section h2{ margin-top:2px; }
     <div class="tr-g"><span class="tr-l">Mes</span><div class="tr-seg" id="trMes"></div></div>
     <div class="tr-g"><span class="tr-l">Amparo</span><div class="tr-seg" id="trAmp"></div></div>
     <div class="tr-g"><span class="tr-l">Marbling sobre</span><div class="tr-seg" id="trBase"></div></div>
-    <div class="tr-g"><span class="tr-l">Escala</span><div class="tr-seg" id="trEsc"></div></div>
     <div class="tr-g"><span class="tr-l">Buscar</span><input type="search" id="trQ" placeholder="Tropa o productor…"></div>
     <div class="tr-g" style="margin-left:auto"><button class="tr-b" id="trCopy" type="button">Copiar tabla</button></div>
   </div>
@@ -1021,7 +1020,7 @@ function renderSuper(){
 }
 
 // ---- listado de tropas (por rito y mes) ----
-const TRC = {rito:'Kosher Usa', mes:null, amp:'ALL', base:'tropa', esc:'analisis', q:'', sortK:'f0', asc:true};
+const TRC = {rito:'Kosher Usa', mes:null, amp:'ALL', base:'tropa', esc:'score', q:'', sortK:'f0', asc:true};
 const TR_MESES = [...new Set(T.map(r => r[23]))].sort((a,b) => a-b);
 TRC.mes = TR_MESES[TR_MESES.length-1];
 const TR_COL = {mb1:'#d9573f', mb2:'#a8d58f', mb3:'#4fae6b', mb4:'#237a52'};
@@ -1079,7 +1078,6 @@ function trCtl(){
   seg('trMes', TR_MESES.map(m => [String(m), MES[m-1]]).concat([['ALL','Todo el año']]), String(TRC.mes), v => { TRC.mes = v==='ALL' ? 'ALL' : +v; });
   seg('trAmp', [['ALL','Todos']].concat(D.amparos.map(a => [a,a])), TRC.amp, v => { TRC.amp = v; });
   seg('trBase', [['tropa','Toda la tropa'],['rito','Solo medias del rito']], TRC.base, v => { TRC.base = v; });
-  seg('trEsc', [['analisis','Escala de análisis'],['score','Marb Score']], TRC.esc, v => { TRC.esc = v; });
 }
 function renderTropas(){
   const rows = trRows(), col = TR_COLS.find(c => c.k===TRC.sortK);
