@@ -359,10 +359,10 @@ section h2{ margin-top:2px; }
 
 <div class="sticky-top" id="stickyTop">
   <div class="view-tabs" id="viewTabs">
-    <button type="button" class="view-tab active" data-v="super">Super Macro</button>
+    <button type="button" class="view-tab active" data-v="tropas">Listado de Tropas</button>
+    <button type="button" class="view-tab" data-v="super">Super Macro</button>
     <button type="button" class="view-tab" data-v="macro">Vista Macro (por Semana)</button>
     <button type="button" class="view-tab" data-v="prod">Vista por Productor</button>
-    <button type="button" class="view-tab" data-v="tropas">Listado de Tropas</button>
     <div class="tb-grp hdr-weeks"><span class="tb-lbl" style="min-width:0">Semanas</span>
     <select id="wFrom" aria-label="Desde semana"></select><span class="tb-lbl" style="min-width:0">a</span><select id="wTo" aria-label="Hasta semana"></select>
     <button class="btn pbtn" id="wAll" type="button">Año completo</button></div>
@@ -735,7 +735,7 @@ const MES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','
 const MES3 = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const mesNum = w => D.mes[w] || 0;
 const mesTag = w => mesNum(w) ? `<span class="mes">${MES3[mesNum(w)-1]}</span>` : '';
-let view = 'super', selProd = null, prodQuery = '', curStats = [];
+let view = 'tropas', selProd = null, prodQuery = '', curStats = [];
 const T = D.T, DI = {'Kosher Israel':0, 'Kosher Usa':1, 'Musulman':2};
 const newS = () => ({n:0, c:new Array(NA).fill(0), g:new Array(NG).fill(0)});
 function addRow(s, r){ s.n += r[5]; for(let i=0;i<NA;i++) s.c[i] += r[6+i]; for(let j=0;j<NG;j++) s.g[j] += r[6+NA+j]; }
